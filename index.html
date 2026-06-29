@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emberwell — Core Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wordmark">EMBER<span>WELL</span></div>
+  <div class="ticker">
+    <span class="ticker-track">CORE ARCHITECT — BUILD STATUS: BETA &nbsp;&nbsp;·&nbsp;&nbsp; VERIFIED ACCESS ONLY &nbsp;&nbsp;·&nbsp;&nbsp; ROUTE POWER. MANAGE HEAT. DON'T GET GREEDY. &nbsp;&nbsp;·&nbsp;&nbsp; HULL FORGE — COMING ONLINE &nbsp;&nbsp;·&nbsp;&nbsp; DRIFT SIM — COMING ONLINE &nbsp;&nbsp;·&nbsp;&nbsp;</span>
+  </div>
+  <div class="nav-meta mono">v0.1</div>
+</header>
+
+<main class="auth-shell">
+  <div class="auth-copy">
+    <div class="eyebrow">Access requires verification</div>
+    <h1>Design reactors that can actually melt down.</h1>
+    <p>
+      Place fuel, coolant, containment and conduit on a live hex core.
+      Route the power, manage the heat, and find out exactly how greedy
+      you can get before it breaches. Verify your number to start —
+      no password, just your phone.
+    </p>
+
+    <div class="panel">
+      <div id="alert" class="alert" role="alert"></div>
+      <div id="dev-banner" class="dev-banner mono"></div>
+
+      <!-- Step 1: phone + name -->
+      <form id="step-request" class="step is-active" autocomplete="off">
+        <div class="field">
+          <label for="name">Display name <span class="field-hint">(optional)</span></label>
+          <input id="name" name="name" type="text" maxlength="60" placeholder="What should we call you" />
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+94 71 234 5678" required />
+          <span class="field-hint">We'll text a 6-digit code. Standard rates may apply.</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send access code</button>
+      </form>
+
+      <!-- Step 2: OTP -->
+      <form id="step-verify" class="step" autocomplete="off">
+        <h2 style="font-size:1.1rem; margin-bottom:6px;">Enter your access code</h2>
+        <p class="field-hint" style="margin-bottom:18px;">
+          We sent a 6-digit code to <span id="phone-display" class="mono"></span>. It expires in 5 minutes.
+        </p>
+        <div class="otp-row">
+          <input class="field-hint otp-digit mono" inputmode="numeric" maxlength="1" />
+          <input class="field-hint otp-digit mono" inputmode="numeric" maxlength="1" />
+          <input class="field-hint otp-digit mono" inputmode="numeric" maxlength="1" />
+          <input class="field-hint otp-digit mono" inputmode="numeric" maxlength="1" />
+          <input class="field-hint otp-digit mono" inputmode="numeric" maxlength="1" />
+          <input class="field-hint otp-digit mono" inputmode="numeric" maxlength="1" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Verify and enter</button>
+        <div class="step-foot">
+          <button type="button" id="btn-back" class="btn btn-ghost" style="padding:6px 10px;">← Change number</button>
+          <button type="button" id="btn-resend" class="btn btn-ghost" style="padding:6px 10px;">Resend code</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="ambient-stage">
+    <div class="eyebrow">Core architect — preview</div>
+    <canvas id="ambient-canvas" width="480" height="480" aria-hidden="true"></canvas>
+    <p class="ambient-caption">Idle core, ambient glow only. Verify your number to take the controls.</p>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/hexgrid.js"></script>
+<script src="/js/ambient.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
